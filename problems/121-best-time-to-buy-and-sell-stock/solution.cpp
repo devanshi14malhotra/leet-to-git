@@ -1,12 +1,11 @@
 class Solution {
 public:
     int maxProfit(vector<int>& prices) {
-        int maxp=0;
-        int minb=prices[0];
-        for (int& sell:prices){
-            maxp= max(maxp, sell-minb);
-            minb=min(minb,sell);
+        int minprice = INT_MAX, best=0;
+        for (int x:prices){
+            minprice = min(minprice, x);
+            best = max(best, x-minprice);
         }
-        return maxp;
+        return best;
     }
 };
